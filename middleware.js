@@ -1,8 +1,8 @@
 // middleware.js: the lock on a published packet (Vercel Routing Middleware). No matcher, so every request needs the cookie.
-const PASSWORD = 'Timber-Quill-Quill-41';                          // the password the user chose; written only here and in the README
-const COOKIE = 'cs_access_petwise_pm26';                         // one name for each packet and edition
-const TOKEN = 'v10-' + '6ece43b23967776739f711df3dab0030';  // 32 random hex characters, new on every issue
-const TITLE = 'PetWise · Performance marketing 2026', KICKER = 'Confidential · Intelligence packet', MAX_AGE = 60 * 60 * 24 * 7, LOGIN = '/__access';
+const PASSWORD = 'Timber-Quill-Quill-41';                            // the password chosen for the PetWise packets; written only here and in the README
+const COOKIE = 'cs_access_petwise_board';                   // one name for each packet and edition
+const TOKEN = 'v10-' + '8bdc88dad3623f525ac5bd7c379c308e';  // 32 random hex characters, new on every issue
+const TITLE = 'PetWise: profitable growth', KICKER = 'Confidential · Board packet', MAX_AGE = 60 * 60 * 24 * 7, LOGIN = '/__access';
 const has = r => (r.headers.get('cookie') || '').split(';').some(p => p.trim() === COOKIE + '=' + TOKEN);
 const safe = v => typeof v === 'string' && v[0] === '/' && v[1] !== '/' && v.charCodeAt(1) !== 92 && !v.startsWith(LOGIN) ? v : '/';   // stay on this site
 function page(error) {
