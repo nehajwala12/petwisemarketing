@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
-<meta name="cs-version" content="1.0">
-<title>PetWise · Profitable growth · CreditSwan</title>
+<meta name="cs-version" content="1.2">
+<title>PetWise eCommerce and Performance Marketing Analysis · CreditSwan</title>
 <style>
 @font-face { font-family: "Cormorant Garamond"; font-weight: 600; src: url("fonts/CormorantGaramond-SemiBold.ttf"); font-display: swap; }
 @font-face { font-family: "Manrope"; font-weight: 400; src: url("fonts/Manrope-Regular.ttf"); font-display: swap; }
@@ -20,19 +20,33 @@ html, body { margin: 0; height: 100%; background: var(--cream); color: var(--ink
 body { display: flex; flex-direction: column; overflow: hidden; }
 a { color: inherit; }
 button, select, input { font: inherit; color: inherit; }
-.mast { flex: none; border-top: 4px solid var(--gold); border-bottom: 1px solid var(--hair); height: 52px; display: flex; align-items: center; gap: 22px; padding: 0 22px; white-space: nowrap; }
-.brand { display: flex; align-items: center; gap: 8px; text-decoration: none; font: 600 21px/1 var(--serif); letter-spacing: -0.3px; }
-.brand svg { width: 26px; height: 26px; }
+.mast { flex: none; border-top: 4px solid var(--gold); border-bottom: 1px solid var(--hair); height: 42px; display: flex; align-items: center; gap: 22px; padding: 0 22px; white-space: nowrap; }
+.brand { display: flex; align-items: center; gap: 8px; text-decoration: none; font: 600 20px/1 var(--serif); letter-spacing: -0.3px; }
+.brand svg { width: 24px; height: 24px; }
 .brand b { font-weight: 600; }
-.pk { font: 500 13px var(--sans); color: var(--muted); overflow: hidden; text-overflow: ellipsis; }
+.pk { font: 700 14px var(--sans); color: var(--ink); overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 .pk span { font: 500 10px var(--mono); letter-spacing: 1.4px; text-transform: uppercase; color: var(--teal); margin-right: 10px; }
-.tabs { display: flex; height: 100%; margin-left: auto; }
-.tab { background: none; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; padding: 0 16px; height: 100%; cursor: pointer; font: 500 11px var(--mono); letter-spacing: 1.2px; text-transform: uppercase; color: var(--faint); }
-.tab i { font-style: normal; margin-right: 8px; }
-.tab:hover { color: var(--ink); }
-.tab.on { color: var(--ink); border-bottom-color: var(--gold); }
-.tab.on i { color: var(--gold); }
-.stamp { font: 500 10px var(--mono); letter-spacing: 1.2px; text-transform: uppercase; color: var(--faint); }
+.secs { flex: none; display: grid; grid-template-columns: repeat(3, 1fr); height: 46px; border-bottom: 1px solid var(--strong); }
+.tab { display: flex; align-items: center; gap: 12px; min-width: 0; padding: 0 22px; background: none; border: 0; border-right: 1px solid var(--hair); cursor: pointer; text-align: left; white-space: nowrap; color: var(--ink); }
+.tab:last-child { border-right: 0; }
+.tab i { font: 500 12px var(--mono); font-style: normal; letter-spacing: 1px; color: var(--gold); }
+.tab b { font: 700 14px var(--sans); }
+.tab span { font: 400 12.5px var(--sans); color: var(--faint); overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.tab em { margin-left: auto; padding-left: 10px; font: 500 10px var(--mono); font-style: normal; letter-spacing: 1.1px; text-transform: uppercase; color: var(--teal); }
+.tab:hover { background: var(--tint); }
+.tab.on, .tab.on:hover { background: var(--ink); color: var(--cream); cursor: default; }
+.tab.on i { color: var(--gilt); }
+.tab.on span { color: rgba(244,239,230,0.70); }
+.tab.on em { color: var(--gilt); }
+.tab:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+.stamp { font: 500 10px var(--mono); letter-spacing: 1.2px; text-transform: uppercase; color: var(--faint); margin-left: auto; }
+.foot { flex: none; height: 22px; border-top: 1px solid var(--hair); display: flex; align-items: center; gap: 18px; padding: 0 22px; font: 400 9.5px var(--mono); letter-spacing: 1.1px; text-transform: uppercase; color: var(--faint); white-space: nowrap; overflow: hidden; }
+.foot b { font-weight: 500; color: var(--claret); letter-spacing: 1.3px; text-transform: none; }
+.foot .keys { margin-left: auto; }
+.how { font: 400 12px/1.45 var(--sans); color: var(--faint); margin: 8px 0 0; }
+.how b { font: 500 11px var(--mono); color: var(--teal); margin-right: 3px; }
+.nextsec { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 30px; padding-top: 16px; border-top: 1px solid var(--strong); }
+.row2 small { display: block; font: 400 11px/1.4 var(--sans); color: var(--faint); margin-top: 2px; }
 .ver { font: 400 9.5px var(--mono); color: var(--faint); letter-spacing: 1px; }
 main { flex: 1; min-height: 0; position: relative; }
 .panel { position: absolute; inset: 0; display: none; }
@@ -102,7 +116,7 @@ svg text { font-family: var(--mono); }
 .wbtools { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 12px 0 8px; }
 .wbtools input { border: 1px solid var(--strong); background: transparent; border-radius: 2px; padding: 7px 10px; width: 280px; font: 400 12.5px var(--sans); }
 .wbtools span { font: 400 11px var(--mono); color: var(--faint); }
-.wbwrap { overflow: auto; max-height: calc(100vh - 300px); border: 1px solid var(--hair); border-radius: 2px; }
+.wbwrap { overflow: auto; max-height: calc(100vh - 230px); min-height: 300px; border: 1px solid var(--hair); border-radius: 2px; }
 .wb { width: max-content; min-width: 100%; }
 .wb td { font: 400 12px/1.4 var(--sans); padding: 6px 12px; border-bottom: 1px solid var(--hair); vertical-align: top; max-width: 420px; }
 .wb td.n { font-family: var(--mono); text-align: right; white-space: nowrap; }
@@ -113,30 +127,31 @@ svg text { font-family: var(--mono); }
 .wb tr.b td.n { font-weight: 500; }
 .wb tr.s td { background: var(--tint); font-weight: 700; }
 .wb td.neg { color: var(--claret); }
-@media (max-width: 1180px) { .stamp { display: none; } .pk span { display: none; } }
-@media (max-width: 980px) { .pk { display: none; } #simulator.on { display: block; overflow-y: auto; } .ctls { border-right: 0; overflow: visible; } .res { overflow: visible; } .kpis { grid-template-columns: 1fr 1fr; } .kpi:nth-child(2n) { border-right: 0; margin-right: 0; } .kpi:nth-child(-n+2) { border-bottom: 1px solid var(--hair); } .tab { padding: 0 10px; } .tab i { display: none; } .mast { gap: 12px; padding: 0 12px; } .ctls, .res, #workbook { padding-left: 16px; padding-right: 16px; } h1 { font-size: 27px; } .wbtools input { width: 100%; } }
-@media (max-width: 520px) { .brand b, .ver { display: none; } .tab { padding: 0 8px; font-size: 10px; letter-spacing: 0.8px; } }
+@media (max-width: 1180px) { .tab em { display: none; } .foot .keys { display: none; } }
+@media (max-width: 980px) { #simulator.on { display: block; overflow-y: auto; } .ctls { border-right: 0; overflow: visible; } .res { overflow: visible; } .kpis { grid-template-columns: 1fr 1fr; } .kpi:nth-child(2n) { border-right: 0; margin-right: 0; } .kpi:nth-child(-n+2) { border-bottom: 1px solid var(--hair); } .tab { padding: 0 12px; gap: 8px; } .tab span { display: none; } .stamp { display: none; } .mast { gap: 12px; padding: 0 12px; } .foot { padding: 0 12px; } .foot span { display: none; } .ctls, .res, #workbook { padding-left: 16px; padding-right: 16px; } h1 { font-size: 27px; } .wbtools input { width: 100%; } }
+@media (max-width: 520px) { .brand b, .ver { display: none; } .tab { padding: 0 8px; } .tab b { font-size: 12.5px; } .pk { font-size: 11px; } }
 @media print { body { overflow: visible; height: auto; } .panel { position: static; } }
 </style>
 </head>
 <body>
 <header class="mast">
   <a class="brand" href="https://creditswan.com" target="_blank" rel="noopener" aria-label="CreditSwan"><svg viewBox="0 0 40 40" fill="none"><path d="M8 30c0-9 6-16 15-16 4 0 7 1 9 4-2-1-4-1-6 0 3 0 5 2 6 5-4-2-8-1-11 2-3 3-8 4-13 5z" fill="#16211F"/><circle cx="30.5" cy="15.5" r="1.4" fill="#A98543"/></svg><b>CreditSwan</b></a>
-  <div class="pk"><span>Board packet</span>PetWise · 2026 performance marketing</div>
-  <nav class="tabs" role="tablist">
-    <button class="tab" data-t="slides" role="tab"><i>01</i>Slides</button>
-    <button class="tab" data-t="simulator" role="tab"><i>02</i>Simulator</button>
-    <button class="tab" data-t="workbook" role="tab"><i>03</i>Workbook</button>
-  </nav>
+  <div class="pk">PetWise eCommerce and Performance Marketing Analysis</div>
   <div class="stamp">December 2026 · Confidential</div>
   <div class="ver" id="ver"></div>
 </header>
+<nav class="secs" role="tablist" aria-label="The three sections">
+  <button class="tab" data-t="slides" role="tab"><i>01</i><b>Slides</b><span>The analysis, in 57 pages</span><em></em></button>
+  <button class="tab" data-t="simulator" role="tab"><i>02</i><b>Simulator</b><span>Test the plan with your own settings</span><em></em></button>
+  <button class="tab" data-t="workbook" role="tab"><i>03</i><b>Workbook</b><span>Every recommendation and campaign</span><em></em></button>
+</nav>
 <main>
-  <section class="panel" id="slides"><iframe src="slides.html" title="Board deck, 49 slides"></iframe></section>
+  <section class="panel" id="slides"><iframe src="slides.html" title="The analysis, 57 slides" allowfullscreen></iframe></section>
   <section class="panel" id="simulator">
     <div class="ctls">
       <div class="lab">Start from</div>
       <div class="presets" id="presets"></div>
+      <p class="how"><b>1</b> Pick a starting point above. &nbsp;<b>2</b> Move any slider below. &nbsp;<b>3</b> Read sales and profit on the right.</p>
       <div id="controls"></div>
     </div>
     <div class="res">
@@ -150,18 +165,21 @@ svg text { font-family: var(--mono); }
       <div class="blk"><div class="lab"><span>Brand by retailer, middle of the range</span><span class="seg" id="mxseg"><button data-v="p" class="on">Profit</button><button data-v="s">Sales</button><button data-v="a">Ad spend</button></span></div><div id="matrix"></div></div>
       <p class="basis"><b>BASIS</b> &nbsp;The latest 52 weeks of shopper sales (<span id="b_s"></span>) and ad spend at the July to November rate (<span id="b_a"></span>). Each setting moves sales by the range the evidence supports, and profit by what PetWise keeps of each shopper dollar, less ads and the price cuts and deals it funds.</p>
       <div class="blk"><div class="lab"><span>How each setting is counted</span></div><ul class="notes" id="notes"></ul></div>
+      <div class="nextsec"><button class="btn" data-go="workbook">Next: 03 Workbook &rarr;</button><button class="btn o" data-go="slides">Back to 01 Slides</button></div>
     </div>
   </section>
   <section class="panel" id="workbook">
     <div class="lab">Workbook · every recommendation, and every campaign behind the ad cuts</div>
     <h1>The recommendations, line by line</h1>
-    <p class="dek">This is the Excel workbook that goes with the deck. The first sheet lists every recommendation with what changes, its size, and the range for sales and profit a year. The sheets after it name each campaign to stop, halve, pause or keep on Amazon, Chewy and Walmart.</p>
-    <div class="dl"><a class="btn" id="dlx" href="files/PetWise-Recommendations-and-Ad-Cuts-Dec-2026.xlsx" download>Download the Excel workbook</a><a class="btn o" href="files/PetWise-Board-Deck-Dec-2026.pdf" download>Download the deck as a PDF</a><span id="dlnote"></span></div>
+    <p class="dek">This is the Excel workbook that goes with the slides. The first sheet lists every recommendation with what changes, its size, and the range for sales and profit a year. The sheets after it name each campaign to stop, halve, pause, set aside or keep on Amazon and Chewy, the Walmart campaigns held for review, and the figures behind the launch allowance, the Walmart store business and the repeat-order test.</p>
+    <div class="dl"><a class="btn" id="dlx" href="files/PetWise-Recommendations-and-Ad-Cuts-Dec-2026.xlsx" download>Download the Excel workbook</a><span id="dlnote"></span></div>
     <div class="sheets" id="sheets"></div>
     <div class="wbtools"><input id="wbq" type="search" placeholder="Filter the rows of this sheet" aria-label="Filter rows"><span id="wbcount"></span></div>
     <div class="wbwrap"><table class="wb" id="wbt"></table></div>
+    <div class="nextsec"><button class="btn o" data-go="slides">Back to 01 Slides</button><button class="btn o" data-go="simulator">Back to 02 Simulator</button></div>
   </section>
 </main>
+<footer class="foot"><b>DRAFT for Discussion</b><span>PetWise eCommerce and Performance Marketing Analysis · December 2026 · Confidential</span><span class="keys">Keys 1, 2 and 3 switch sections</span></footer>
 <script src="sim-model.js"></script>
 <script src="data/sim-base.js"></script>
 <script src="app.js"></script>

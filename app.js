@@ -1,4 +1,4 @@
-/* PetWise board packet: tabs, the simulator's controls and results, and the workbook viewer. */
+/* PetWise analysis: the three sections, the simulator's controls and results, and the workbook viewer. */
 (function () {
   var B = window.PW_BASE, M = window.PWSim, S, scope = 'all', preset = 'plan', mx = 'p';
   var $ = function (s, el) { return (el || document).querySelector(s); };
@@ -15,16 +15,19 @@
   function want() { var m = /view=([a-z]+)/.exec(location.hash); return m ? m[1] : ''; }
   function show(t) {
     if (!document.getElementById(t)) t = 'slides';
-    tabs.forEach(function (b) { b.classList.toggle('on', b.dataset.t === t); b.setAttribute('aria-selected', b.dataset.t === t); });
+    tabs.forEach(function (b) { var on = b.dataset.t === t; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); var e = b.querySelector('em'); if (e) e.innerHTML = on ? 'You are here' : 'Open &rarr;'; });
     [].forEach.call(document.querySelectorAll('.panel'), function (p) { p.classList.toggle('on', p.id === t); });
     if (want() !== t) history.replaceState(null, '', '#view=' + t);
-    window.scrollTo(0, 0);
+    window.scrollTo(0, 0); [].forEach.call(document.querySelectorAll('#' + t + ', #' + t + ' .res'), function (p) { p.scrollTop = 0; });
     if (t === 'slides') { var f = $('#slides iframe'); try { f.contentWindow.focus(); } catch (e) {} }
   }
   tabs.forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.t); }); });
   window.addEventListener('hashchange', function () { show(want()); });
+  document.addEventListener('click', function (e) { var b = e.target.closest('[data-go]'); if (b) show(b.dataset.go); });
   document.addEventListener('keydown', function (e) {
-    if (!$('#slides').classList.contains('on') || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
+    if (/INPUT|SELECT|TEXTAREA/.test(e.target.tagName) || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === '1' || e.key === '2' || e.key === '3') { show(['slides', 'simulator', 'workbook'][+e.key - 1]); return; }
+    if (!$('#slides').classList.contains('on')) return;
     try { var w = $('#slides iframe').contentWindow; if (w && w.deckKey && w.deckKey(e.key)) e.preventDefault(); } catch (x) {}
   });
   var v = document.querySelector('meta[name=cs-version]'); if (v) $('#ver').textContent = 'V' + v.content;
@@ -42,7 +45,7 @@
     inp.type = 'range'; inp.min = o.min; inp.max = o.max; inp.step = o.step; inp.setAttribute('aria-label', o.name);
     row.appendChild(top); row.appendChild(rd); row.appendChild(inp); host.appendChild(row);
     function sync() { var g = o.get(); inp.value = g.v; inp.disabled = g.off === true; row.style.opacity = g.off ? 0.4 : 1; rd.innerHTML = o.read(g) + (g.mixed ? '<em>varies by brand</em>' : ''); if (o.base) $('.bs', top).textContent = o.base(); row.classList.toggle('chg', Math.abs(g.v - o.zero()) > 1e-9 || !!g.mixed); }
-    inp.addEventListener('input', function () { o.set(+inp.value); preset = null; refresh(); });
+    inp.addEventListener('input', function () { o.set(+inp.value); if (!o.keep) preset = null; refresh(); });
     syncs.push(sync); return row;
   }
   function group(title, hint, right) { var g = el('div', 'grp'); g.appendChild(el('div', 'lab', '<span>' + title + '</span>' + (right || ''))); if (hint) g.appendChild(el('p', 'h', hint)); $('#controls').appendChild(g); return g; }
@@ -68,6 +71,11 @@
           get: function () { var q = adGet(r, k); q.off = !q.w; q.v = Math.round(q.v); return q; }, set: function (x) { inScope().forEach(function (b) { S.ads[r][b][k] = x; }); },
           read: function (q) { return spct(q.v) + '<span>' + fm(adBase(r, k) * (1 + q.v / 100)) + '</span>'; } });
       });
+      if ((B.hold || []).indexOf(r) >= 0) {
+        var hr = el('div', 'row2', '<span>The ' + B.aside.hold.n + ' campaigns the rule would touch<small>Held in the plan, for the store and omni-channel review</small></span><span class="seg"><button data-v="0">Held</button><button data-v="1">Cut</button></span>'); g.appendChild(hr);
+        hr.querySelector('.seg').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; M.holdCuts(B, S, b.dataset.v === '1'); preset = null; refresh(); });
+        syncs.push(function () { [].forEach.call(hr.querySelectorAll('button'), function (b) { b.classList.toggle('on', (b.dataset.v === '1') === !!S.wmcuts); }); });
+      }
       if (r === 'amazon') slider(g, { name: 'Pause ads on items short of stock', min: 0, max: 6, step: 1, zero: function () { return 0; }, get: function () { return { v: S.pause }; }, set: function (x) { S.pause = x; },
         read: function (q) { return q.v + (q.v === 1 ? ' month' : ' months') + '<span>all brands</span>'; } });
     });
@@ -86,6 +94,8 @@
     g = group('How to count', null);
     var r1 = el('div', 'row2', '<span>What $1 of ads is worth</span><span class="seg" id="ev"><button data-v="tested">Tested range</button><button data-v="reported">As reported</button></span>'); g.appendChild(r1);
     var r2 = el('div', 'row2', '<span>What PetWise keeps of $1 of sales</span><select id="mg" aria-label="Margin"><option value="range">12% to 25%</option><option value="workbook">Company workbook</option><option value="low">12%</option><option value="best">25%</option></select>'); g.appendChild(r2);
+    slider(g, { name: 'Repeat sales after each ad-driven $1', keep: true, min: 0, max: 200, step: 5, zero: function () { return 0; }, get: function () { return { v: S.ltv || 0 }; }, set: function (x) { S.ltv = x; },
+      read: function (q) { return (q.v ? '$' + (q.v / 100).toFixed(2) : 'None') + '<span>' + (q.v ? 'more, with no ad' : 'as in the plan') + '</span>'; } });
     $('#ev').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; S.evidence = b.dataset.v; refresh(); });
     $('#mg').addEventListener('change', function () { S.margin = this.value; refresh(); });
     syncs.push(function () { [].forEach.call($('#ev').children, function (b) { b.classList.toggle('on', b.dataset.v === S.evidence); }); $('#mg').value = S.margin; });
@@ -95,7 +105,7 @@
   var PRE = [['today', 'Today'], ['cuts', 'Ad cuts only'], ['fill', 'Fill the orders'], ['plan', 'The plan'], ['more', '20% more on every ad'], ['price', '10% lower prices']];
   function presets() {
     var h = $('#presets'); h.innerHTML = '';
-    PRE.forEach(function (p) { var b = el('button', preset === p[0] ? 'on' : '', p[1]); b.addEventListener('click', function () { var ev = S.evidence, mg = S.margin; S = M.preset(B, p[0]); S.evidence = ev; S.margin = mg; preset = p[0]; refresh(); }); h.appendChild(b); });
+    PRE.forEach(function (p) { var b = el('button', preset === p[0] ? 'on' : '', p[1]); b.addEventListener('click', function () { var ev = S.evidence, mg = S.margin, lt = S.ltv; S = M.preset(B, p[0]); S.evidence = ev; S.margin = mg; S.ltv = lt; preset = p[0]; refresh(); }); h.appendChild(b); });
   }
 
   /* ---------- simulator: results */
@@ -143,7 +153,7 @@
     var nm = preset ? PRE.filter(function (p) { return p[0] === preset; })[0][1] : 'Your settings';
     $('#simdek').innerHTML = '<b style="color:var(--ink)">' + nm + ':</b> shopper sales of ' + (Math.abs(s1.hi - s1.lo) < 5e4 ? fm(s1.mid) : fm(s1.lo) + ' to ' + fm(s1.hi)) + ' a year, ' + fm(T.A1) + ' of ads, and profit after marketing ' +
       (Math.abs(T.dprofit.lo) < 500 && Math.abs(T.dprofit.hi) < 500 ? 'unchanged' : (T.dprofit.hi <= 0 ? 'lower by ' + fm(-T.dprofit.hi) + ' to ' + fm(-T.dprofit.lo) : (T.dprofit.lo >= 0 ? 'higher by ' + fm(T.dprofit.lo) + ' to ' + fm(T.dprofit.hi) : 'between ' + fm(-T.dprofit.lo) + ' lower and ' + fm(T.dprofit.hi) + ' higher'))) +
-      '. The sliders on the left cover fill, every kind of ad at each retailer, price, deals and range, for all brands or one.';
+      '.' + (S.ltv ? ' Each ad-driven $1 is counted with $' + (S.ltv / 100).toFixed(2) + ' of repeat sales.' : '') + (S.wmcuts ? ' Walmart’s held campaigns are cut.' : '') + ' The sliders on the left cover fill, every kind of ad at each retailer, price, deals and range, for all brands or one.';
     $('#kpis').innerHTML =
       '<div class="kpi"><div class="lab">Shopper sales a year</div><div class="v">' + fm(s1.mid) + '</div><div class="d">' + (Math.abs(s1.hi - s1.lo) < 5e4 ? 'Today <b>' + fm(T.S0) + '</b><br>' + (Math.abs(T.dsales.mid) < 500 ? 'No change' : 'Change <b class="' + cls(T.dsales.mid) + '">' + rg(T.dsales, true) + '</b>') : 'Range <b>' + fm(s1.lo) + ' to ' + fm(s1.hi) + '</b><br>Today <b>' + fm(T.S0) + '</b>, change <b class="' + cls(T.dsales.mid) + '">' + rg(T.dsales, true) + '</b>') + '</div></div>' +
       '<div class="kpi"><div class="lab">Ad spend a year</div><div class="v">' + fm(T.A1) + '</div><div class="d">Today <b>' + fm(T.A0) + '</b>, change <b>' + (Math.abs(T.dAds) < 500 ? 'none' : fm(T.dAds, true)) + '</b><br>Share of sales <b>' + pct(T.A0 / T.S0 * 100, 1) + '</b> → <b>' + pct(T.A1 / s1.mid * 100, 1) + '</b></div></div>' +
@@ -159,8 +169,11 @@
   function notes() {
     var a = B.fill.amazon.loss, c = B.fill.chewy.loss, ps = (function () { var t = 0; B.brands.forEach(function (b) { t += (B.pause.wait[b] || 0) + (B.pause.items[b] || 0); }); return t * B.pause.scale; })();
     var N = [['Fill rate.', 'Missing stock costs Amazon ' + a[0] * 100 + '% to ' + a[1] * 100 + '% of its sales and Chewy about ' + c[0] * 100 + '% to ' + c[1] * 100 + '% (indicative). Closing a share of the gap between today’s fill and 100% wins back the same share of that loss.'],
-      ['Cutting ads.', 'A cut comes out of the campaigns that report under $2 per $1 first, then those that report $2 to $4, then the rest. Each $1 cut gives up $0.70 to $2.00 of sales on Amazon search ($2 to $3 on automatic ads), $0 to $2.00 on display, $1.30 to $2.70 on Chewy, and $0.70 up to the reported return on Walmart. A cut never gives up more than the platform reports.'],
+      ['Cutting ads.', 'A cut comes out of the campaigns that report under $2 per $1 first, then those that report $2 to $4, and only then launch ads in their first 16 weeks and the campaigns that are kept. Each $1 cut gives up $0.70 to $2.00 of sales on Amazon search ($2 to $3 on automatic ads), $0 to $2.00 on display, $1.30 to $2.70 on Chewy, and $0.70 up to the reported return on Walmart. A cut never gives up more than the platform reports.'],
       ['Adding ads.', 'An added $1 brings back $0 to $1 on broad search words, competitor pages, launch ads and own-brand names, $1 to $3 on automatic ads, $0 to $1.30 on display, $1.30 to $2.70 on Chewy and $0.70 to $4.00 on Walmart.'],
+      ['New launches.', 'The plan leaves ' + B.aside.nurture.n + ' launch campaigns alone for the first ' + B.aside.nurture.weeks + ' weeks an item is on sale: ' + fm(B.aside.nurture.would) + ' a month the rule would otherwise take. Move the launch-ads slider to test another choice.'],
+      ['Walmart.', 'Nine tenths of Walmart’s sales of PetWise brands are made in stores, its ads reach store shoppers too, and items are moving from 3P to 1P. So the plan holds the ' + B.aside.hold.n + ' Walmart campaigns the rule would touch, ' + fm(B.aside.hold.would) + ' a month. The switch under Walmart cuts them, to show the size. The simulator counts Walmart’s online sales only.'],
+      ['Repeat sales.', 'The plan counts none beyond what the tests saw in two to three months. The slider adds later sales that need no ad to every dollar an ad really brings in, for each ad dollar cut or added. No retailer feed shows repeat orders by customer, so this is a what-if.'],
       ['Pause for stock.', 'Pausing Amazon ads on items with under three weeks of stock takes out about ' + fm(ps) + ' a month and gives up $0 to $2 of sales per $1.'],
       ['Price.', 'A 10% lower price lifts units by 10% to 15%, so dollars move by ' + MIN + '1% to +3%. PetWise’s profit then turns on the share of the price change it carries.'],
       ['Deal events.', 'One event like November’s costs ' + fm(B.deal.fund[0]) + ' to ' + fm(B.deal.fund[1]) + ' of funding and adds ' + fm(B.deal.sales[0]) + ' to ' + fm(B.deal.sales[1]) + ' of sales.'],
@@ -191,7 +204,7 @@
     $('#dlnote').textContent = WB.file + ' · ' + WB.sheets.length + ' sheets · ' + WB.size;
     sheet(0);
   }
-  window.PWApp = { workbookReady: workbookReady };
+  window.PWApp = { workbookReady: workbookReady, show: show };
 
   S = M.preset(B, 'plan'); build(); notes(); refresh(); show(want() || 'slides');
 })();

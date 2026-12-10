@@ -1,8 +1,8 @@
 // middleware.js: the lock on a published packet (Vercel Routing Middleware). No matcher, so every request needs the cookie.
 const PASSWORD = 'Timber-Quill-Quill-41';                            // the password chosen for the PetWise packets; written only here and in the README
-const COOKIE = 'cs_access_petwise_board';                   // one name for each packet and edition
-const TOKEN = 'v10-' + '8bdc88dad3623f525ac5bd7c379c308e';  // 32 random hex characters, new on every issue
-const TITLE = 'PetWise: profitable growth', KICKER = 'Confidential · Board packet', MAX_AGE = 60 * 60 * 24 * 7, LOGIN = '/__access';
+const COOKIE = 'cs_access_petwise_analysis';                // one name for each packet and edition
+const TOKEN = 'v12-' + '7ab1196b1b2965d6b7887cf05d030926';  // 32 random hex characters, new on every issue
+const TITLE = 'PetWise eCommerce and Performance Marketing Analysis', KICKER = 'Confidential · Draft for discussion', MAX_AGE = 60 * 60 * 24 * 7, LOGIN = '/__access';
 const has = r => (r.headers.get('cookie') || '').split(';').some(p => p.trim() === COOKIE + '=' + TOKEN);
 const safe = v => typeof v === 'string' && v[0] === '/' && v[1] !== '/' && v.charCodeAt(1) !== 92 && !v.startsWith(LOGIN) ? v : '/';   // stay on this site
 function page(error) {
@@ -10,7 +10,7 @@ function page(error) {
 <link href='https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Manrope&family=IBM+Plex+Mono:wght@500&display=swap' rel='stylesheet'>
 <style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:#F4EFE6;color:#16211F;font-family:Manrope,-apple-system,Segoe UI,sans-serif}
 form{width:100%;max-width:380px;padding:32px;border:1px solid rgba(22,33,31,.14);border-top:4px solid #A98543;border-radius:4px}
-.b,h1{font-family:Cormorant Garamond,Georgia,serif;font-weight:600;margin:0 0 22px}.b{font-size:24px}h1{font-size:26px;line-height:1.2}
+.b,h1{font-family:Cormorant Garamond,Georgia,serif;font-weight:600;margin:0 0 22px}.b{font-size:24px}h1{font-size:25px;line-height:1.16}
 .k,.f,button{font-family:IBM Plex Mono,ui-monospace,monospace;text-transform:uppercase}.k{font-size:10.5px;letter-spacing:1.5px;color:#1C4A45;margin:0 0 6px}
 label{display:block;font-size:13px;margin-bottom:8px}input[type=password]{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1px solid rgba(22,33,31,.3);border-radius:4px;background:transparent;color:inherit}
 input:focus{outline:1px solid #A98543;border-color:#A98543}button{margin-top:16px;width:100%;font-size:11px;letter-spacing:1px;padding:13px;border:0;border-radius:4px;background:#A98543;color:#16211F;cursor:pointer}

@@ -1,6 +1,6 @@
 /* PetWise simulator model. One function, used by the page and by the checks. Dollars a year. */
 (function (root) {
-  var ORDER = ['stop', 'halve', 'wait', 'keep'];
+  var ORDER = ['stop', 'halve', 'wait', 'nurture', 'keep'];
   function tierPar(B, r, kind, tier, brand) {
     if (r === 'amazon' && kind === 'Display') { var d = B.tier.display[tier].slice(); if (tier === 'keep' && B.dsp_rep[brand]) d[2] = B.dsp_rep[brand]; return d; }
     var t = B.tier[r][tier];
@@ -9,31 +9,41 @@
   function addPar(B, r, kind) { return B.add[r][kind] || B.add[r]._; }
   function cellSpend(B, r, b, k) { var c = ((B.ads[r] || {})[b] || {})[k] || {}, s = 0; for (var t in c) s += c[t]; return s * B.yf; }
   function defaults(B) {
-    var s = { ads: {}, pause: 0, fill: {}, price: {}, carry: B.price.carry, deals: B.deal.events, range: {}, hero: 0, evidence: 'tested', margin: 'range' };
+    var s = { ads: {}, pause: 0, fill: {}, price: {}, carry: B.price.carry, deals: B.deal.events, range: {}, hero: 0, evidence: 'tested', margin: 'range', ltv: 0, wmcuts: false };
     B.retailers.forEach(function (r) { s.ads[r] = {}; s.price[r] = {};
       B.brands.forEach(function (b) { s.ads[r][b] = {}; B.kinds[r].forEach(function (k) { s.ads[r][b][k] = 0; }); s.price[r][b] = 0; }); });
     for (var r in B.fill) s.fill[r] = { conf: B.fill[r].conf, ship: B.fill[r].ship };
     B.brands.forEach(function (b) { s.range[b] = 0; });
     return s;
   }
-  /* the standing cuts of the campaign list: stop what reports under $2, halve what reports $2 to $4 */
+  /* the standing cuts of the campaign list: stop what reports under $2, halve what reports $2 to $4.
+     Launch ads in their first 16 weeks are a tier of their own and are not cut. A retailer on hold (Walmart) is left alone
+     unless its candidates are switched in. */
+  function held(B, r) { return (B.hold || []).indexOf(r) >= 0; }
+  function cellPlan(B, r, b, k) { var c = ((B.ads[r] || {})[b] || {})[k]; if (!c) return 0; var tot = 0; for (var t in c) tot += c[t]; return tot ? -100 * ((c.stop || 0) + 0.5 * (c.halve || 0)) / tot : 0; }
   function planCuts(B, s) {
     B.retailers.forEach(function (r) { B.brands.forEach(function (b) { B.kinds[r].forEach(function (k) {
-      var c = ((B.ads[r] || {})[b] || {})[k]; if (!c) return; var tot = 0; for (var t in c) tot += c[t];
-      s.ads[r][b][k] = tot ? -100 * ((c.stop || 0) + 0.5 * (c.halve || 0)) / tot : 0; }); }); });
+      if (!((B.ads[r] || {})[b] || {})[k]) return; s.ads[r][b][k] = held(B, r) && !s.wmcuts ? 0 : cellPlan(B, r, b, k); }); }); });
     return s;
   }
-  function adLever(B, r, b, k, pct, rep) {
+  /* switch a held retailer's candidates in or out, leaving every other setting as it is */
+  function holdCuts(B, s, on) {
+    s.wmcuts = !!on;
+    B.retailers.forEach(function (r) { if (!held(B, r)) return; B.brands.forEach(function (b) { B.kinds[r].forEach(function (k) { if (((B.ads[r] || {})[b] || {})[k]) s.ads[r][b][k] = on ? cellPlan(B, r, b, k) : 0; }); }); });
+    return s;
+  }
+  function adLever(B, r, b, k, pct, rep, ltv) {
+    var up = 1 + (ltv || 0) / 100;   /* later, un-advertised orders that follow each $1 an ad really brings in */
     var c = ((B.ads[r] || {})[b] || {})[k] || {}, tot = cellSpend(B, r, b, k);
     if (!tot || !pct) return { cost: 0, lo: 0, hi: 0 };
     if (pct < 0) {
       var rem = Math.min(1, -pct / 100) * tot, cut = rem, lo = 0, hi = 0;
       ORDER.forEach(function (t) { var amt = (c[t] || 0) * B.yf, take = Math.min(rem, amt); if (take <= 0) return; rem -= take;
         var p = tierPar(B, r, k, t, b); lo += take * (rep ? p[2] : p[0]); hi += take * (rep ? p[2] : p[1]); });
-      return { cost: -cut, lo: -hi, hi: -lo };
+      return { cost: -cut, lo: -hi * up, hi: -lo * up };
     }
     var add = pct / 100 * tot, a = addPar(B, r, k);
-    return { cost: add, lo: add * (rep ? a[2] : a[0]), hi: add * (rep ? a[2] : a[1]) };
+    return { cost: add, lo: add * (rep ? a[2] : a[0]) * up, hi: add * (rep ? a[2] : a[1]) * up };
   }
   function run(B, s) {
     var rep = s.evidence === 'reported', M = B.margin[s.margin] || B.margin.range, cells = [], phi = s.carry / 100;
@@ -42,12 +52,12 @@
       B.kinds[r].forEach(function (k) { A0 += cellSpend(B, r, b, k); });
       /* ads, by kind */
       var ad = { key: 'ads', pess: 0, opt: 0, costP: 0, costO: 0 }, searchLeft = 0;
-      B.kinds[r].forEach(function (k) { var e = adLever(B, r, b, k, (s.ads[r][b] || {})[k] || 0, rep); ad.pess += e.lo; ad.opt += e.hi; ad.costP += e.cost; ad.costO += e.cost; dAds += e.cost;
+      B.kinds[r].forEach(function (k) { var e = adLever(B, r, b, k, (s.ads[r][b] || {})[k] || 0, rep, s.ltv); ad.pess += e.lo; ad.opt += e.hi; ad.costP += e.cost; ad.costO += e.cost; dAds += e.cost;
         if (r === 'amazon' && k !== 'Display') searchLeft += cellSpend(B, r, b, k) + Math.min(0, e.cost); });
       L.push(ad);
       /* pause on items short of stock: Amazon search only */
       if (r === 'amazon' && s.pause > 0) { var amt = ((B.pause.wait[b] || 0) + (B.pause.items[b] || 0)) * B.pause.scale * s.pause, out = Math.max(0, Math.min(amt, searchLeft * s.pause / 12)), pp = B.pause.per1;
-        L.push({ key: 'pause', pess: -out * (rep ? pp[2] : pp[1]), opt: -out * (rep ? pp[2] : pp[0]), costP: -out, costO: -out }); dAds -= out; }
+        var up = 1 + (s.ltv || 0) / 100; L.push({ key: 'pause', pess: -out * (rep ? pp[2] : pp[1]) * up, opt: -out * (rep ? pp[2] : pp[0]) * up, costP: -out, costO: -out }); dAds -= out; }
       /* fill: confirmation rate x ship rate */
       if (B.fill[r]) { var f0 = B.fill[r].conf * B.fill[r].ship / 1e4, f = s.fill[r].conf * s.fill[r].ship / 1e4, fr = (f - f0) / (1 - f0), x = [S0 * B.fill[r].loss[0] * fr, S0 * B.fill[r].loss[1] * fr];
         L.push({ key: 'fill', pess: Math.min(x[0], x[1]), opt: Math.max(x[0], x[1]), costP: 0, costO: 0 }); }
@@ -99,6 +109,6 @@
     if (name === 'price') B.retailers.forEach(function (r) { B.brands.forEach(function (b) { s.price[r][b] = -10; }); });
     return s;
   }
-  var api = { preset: preset, defaults: defaults, planCuts: planCuts, run: run, agg: agg, summary: summary, cellSpend: cellSpend };
+  var api = { preset: preset, defaults: defaults, planCuts: planCuts, holdCuts: holdCuts, cellPlan: cellPlan, run: run, agg: agg, summary: summary, cellSpend: cellSpend };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.PWSim = api;
 })(this);
