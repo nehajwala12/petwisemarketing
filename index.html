@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
-<meta name="cs-version" content="2.2">
+<meta name="cs-version" content="2.3">
 <title>PetWise eCommerce and Performance Marketing Analysis · CreditSwan</title>
 <style>
 @font-face { font-family: "Cormorant Garamond"; font-weight: 600; src: url("fonts/CormorantGaramond-SemiBold.ttf"); font-display: swap; }
@@ -45,7 +45,7 @@ button, select, input { font: inherit; color: inherit; }
 .mast .ver { order: 5; padding-right: 16px; }
 @media (max-width: 1560px) { .stamp { display: none !important; } }
 @media (max-width: 1300px) { .pk { display: none !important; } .mast .ver { margin-left: auto; } }
-@media (max-width: 1040px) { .tab { padding: 0 16px 0 14px; } .tab span { display: none; } .tab b { font-size: 13.5px; } }
+@media (max-width: 1130px) { .tab { padding: 0 16px 0 14px; } .tab span { display: none; } .tab b { font-size: 13.5px; } }
 @media (max-width: 760px) { .pk { display: none !important; } }
 .foot { flex: none; height: 18px; border-top: 1px solid var(--hair); display: flex; align-items: center; gap: 18px; padding: 0 22px; font: 400 9.5px var(--mono); letter-spacing: 1.1px; text-transform: uppercase; color: var(--faint); white-space: nowrap; overflow: hidden; }
 .foot b { font-weight: 500; color: var(--claret); letter-spacing: 1.3px; text-transform: none; }
@@ -134,9 +134,55 @@ svg text { font-family: var(--mono); }
 .wb tr.b td.n { font-weight: 500; }
 .wb tr.s td { background: var(--tint); font-weight: 700; }
 .wb td.neg { color: var(--claret); }
+/* ---------- questions */
+#faq { display: none; }
+#faq.on { display: grid; grid-template-columns: 276px 1fr; }
+.fqside { border-right: 1px solid var(--hair); overflow-y: auto; padding: 22px 0 50px; }
+.fqside .lab { padding: 0 22px 10px; }
+.fqside button { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; width: 100%; text-align: left; background: none; border: 0; border-left: 2px solid transparent; padding: 6px 22px 6px 20px; font: 500 12.5px/1.35 var(--sans); color: var(--muted); cursor: pointer; }
+.fqside button span { font: 400 10.5px var(--mono); color: var(--faint); }
+.fqside button:hover { background: var(--tint); }
+.fqside button.on { color: var(--ink); font-weight: 700; border-left-color: var(--gold); background: var(--tint); }
+.fqside button.zero { color: var(--faint); opacity: 0.55; }
+.fqside button:first-child { margin-bottom: 6px; }
+.fqmain { overflow-y: auto; padding: 24px 34px 70px; }
+.fqbar { position: sticky; top: -24px; z-index: 3; background: var(--cream); margin-top: 16px; padding: 12px 0 10px; border-top: 1px solid var(--strong); border-bottom: 1px solid var(--strong); }
+.fqsearch { display: flex; gap: 10px; }
+.fqsearch input { flex: 1; min-width: 0; border: 1px solid var(--strong); border-radius: 2px; background: transparent; padding: 11px 14px; font: 500 15px var(--sans); }
+.fqsearch input:focus { outline: 2px solid var(--teal); outline-offset: -1px; }
+.fqsearch input::placeholder { color: var(--faint); font-weight: 400; }
+.fqfilters { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 10px; }
+#fqtopicsel { display: none; max-width: 100%; }
+#fqcount { margin-left: auto; font: 500 11px var(--mono); letter-spacing: 0.6px; color: var(--teal); text-transform: uppercase; }
+.fqtry { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 10px; }
+.fqtry span { font: 500 10px var(--mono); letter-spacing: 1.2px; text-transform: uppercase; color: var(--faint); margin-right: 4px; }
+.fqtry button { font: 500 11.5px var(--sans); padding: 4px 9px; border-radius: 2px; border: 1px solid var(--hair); background: none; cursor: pointer; color: var(--muted); }
+.fqtry button:hover { border-color: var(--ink); color: var(--ink); }
+.fqh { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font: 600 25px/1.15 var(--serif); letter-spacing: -0.3px; margin: 30px 0 0; padding-bottom: 8px; border-bottom: 1px solid var(--strong); }
+.fqh span { font: 400 11px var(--mono); letter-spacing: 0.6px; color: var(--faint); }
+.fq { border-bottom: 1px solid var(--hair); }
+.fqq { display: grid; grid-template-columns: 1fr 16px; column-gap: 16px; align-items: start; width: 100%; text-align: left; background: none; border: 0; padding: 11px 0; cursor: pointer; font: 500 14.5px/1.4 var(--sans); color: var(--ink); }
+.fqq:hover span { color: var(--teal); }
+.fqq i { position: relative; width: 11px; height: 11px; margin-top: 5px; }
+.fqq i::before, .fqq i::after { content: ""; position: absolute; left: 0; right: 0; top: 5px; height: 1px; background: var(--teal); }
+.fqq i::after { transform: rotate(90deg); }
+.fq.open .fqq { font-weight: 700; padding-bottom: 6px; }
+.fq.open .fqq i::after { display: none; }
+.fqq:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+.fqa { display: none; padding: 0 32px 15px 0; max-width: 900px; }
+.fq.open .fqa { display: block; }
+.fqa p { font: 400 14px/1.6 var(--sans); color: var(--muted); margin: 0 0 10px; }
+.fqm { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font: 500 9.5px var(--mono); letter-spacing: 1.1px; text-transform: uppercase; color: var(--faint); }
+.fqm .tp { color: var(--teal); margin-right: 10px; }
+.fqm button { font: inherit; letter-spacing: inherit; text-transform: inherit; color: var(--ink); background: none; border: 1px solid var(--strong); border-radius: 2px; padding: 4px 8px; cursor: pointer; }
+.fqm button:hover { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+.fqnone { margin-top: 26px; font: 400 14px/1.5 var(--sans); color: var(--muted); }
+.fqnone b { color: var(--ink); }
+mark { background: rgba(233,197,131,0.6); color: inherit; padding: 0 1px; border-radius: 1px; }
 @media (max-width: 1180px) { .tab em { display: none; } .foot .keys { display: none; } }
+@media (max-width: 980px) { #faq.on { display: block; } .fqside { display: none; } .fqmain { position: absolute; inset: 0; padding: 18px 16px 60px; } .fqbar { top: -18px; } #fqtopicsel { display: block; } #fqcount { margin-left: 0; } .fqa { padding-right: 0; } .fqh { font-size: 22px; } }
 @media (max-width: 980px) { #simulator.on { display: block; overflow-y: auto; } .ctls { border-right: 0; overflow: visible; } .res { overflow: visible; } .kpis { grid-template-columns: 1fr 1fr; } .kpi:nth-child(2n) { border-right: 0; margin-right: 0; } .kpi:nth-child(-n+2) { border-bottom: 1px solid var(--hair); } .tab { padding: 0 12px; column-gap: 8px; } .tab span { display: none; } .stamp { display: none; } .mast { gap: 12px; padding: 0 12px; } .foot { padding: 0 12px; } .foot span { display: none; } .ctls, .res, #workbook { padding-left: 16px; padding-right: 16px; } h1 { font-size: 27px; } .wbtools input { width: 100%; } }
-@media (max-width: 520px) { .brand b, .ver { display: none; } .tab { padding: 0 8px; } .tab b { font-size: 12.5px; } .pk { font-size: 11px; } }
+@media (max-width: 520px) { .brand b, .ver { display: none; } .tab { padding: 0 8px; } .tab b { font-size: 12.5px; } .pk { font-size: 11px; } .tab i { display: none; } .mast { gap: 8px; padding: 0 0 0 10px; } .secs { margin-left: 0; } }
 @media print { body { overflow: visible; height: auto; } .panel { position: static; } }
 </style>
 </head>
@@ -144,10 +190,11 @@ svg text { font-family: var(--mono); }
 <header class="mast">
   <a class="brand" href="https://creditswan.com" target="_blank" rel="noopener" aria-label="CreditSwan"><svg viewBox="0 0 40 40" fill="none"><path d="M8 30c0-9 6-16 15-16 4 0 7 1 9 4-2-1-4-1-6 0 3 0 5 2 6 5-4-2-8-1-11 2-3 3-8 4-13 5z" fill="#16211F"/><circle cx="30.5" cy="15.5" r="1.4" fill="#A98543"/></svg><b>CreditSwan</b></a>
   <div class="pk">PetWise eCommerce and Performance Marketing Analysis</div>
-  <nav class="secs" role="tablist" aria-label="The three sections">
+  <nav class="secs" role="tablist" aria-label="The four sections">
     <button class="tab" data-t="slides" role="tab" title="The analysis, in 71 pages"><i>01</i><b>Slides</b><span>The analysis, in 71 pages</span><em></em></button>
     <button class="tab" data-t="simulator" role="tab" title="Test the plan with your own settings"><i>02</i><b>Simulator</b><span>Test the plan with your own settings</span><em></em></button>
     <button class="tab" data-t="workbook" role="tab" title="Every recommendation and campaign"><i>03</i><b>Workbook</b><span>Every recommendation and campaign</span><em></em></button>
+    <button class="tab" data-t="faq" role="tab" title="787 questions, answered and searchable"><i>04</i><b>Questions</b><span>787 answers, searchable</span><em></em></button>
   </nav>
   <div class="stamp">December 2026 · Confidential</div>
   <div class="ver" id="ver"></div>
@@ -183,14 +230,31 @@ svg text { font-family: var(--mono); }
     <div class="sheets" id="sheets"></div>
     <div class="wbtools"><input id="wbq" type="search" placeholder="Filter the rows of this sheet" aria-label="Filter rows"><span id="wbcount"></span></div>
     <div class="wbwrap"><table class="wb" id="wbt"></table></div>
-    <div class="nextsec"><button class="btn o" data-go="slides">Back to 01 Slides</button><button class="btn o" data-go="simulator">Back to 02 Simulator</button></div>
+    <div class="nextsec"><button class="btn" data-go="faq">Next: 04 Questions &rarr;</button><button class="btn o" data-go="slides">Back to 01 Slides</button><button class="btn o" data-go="simulator">Back to 02 Simulator</button></div>
+  </section>
+  <section class="panel" id="faq">
+    <aside class="fqside" aria-label="Topics"><div class="lab">Topics</div><div id="fqtopics"></div></aside>
+    <div class="fqmain" id="fqmain">
+      <div class="lab">Questions · <span id="fqn"></span> answers, each tied to its page</div>
+      <h1>Questions and answers</h1>
+      <p class="dek">The questions a reader is likely to ask, each answered from the analysis in a few lines. Search by any word, or narrow by topic, retailer or brand. Every answer names the pages it rests on: choose a page to open it in the slides.</p>
+      <div class="fqbar">
+        <div class="fqsearch"><input id="fqq" type="search" autocomplete="off" spellcheck="false" placeholder="Search the questions and answers" aria-label="Search the questions and answers"><button type="button" class="btn o" id="fqclear">Clear</button></div>
+        <div class="fqfilters"><span class="seg" id="fqret"></span><select id="fqbrand" aria-label="Brand"></select><select id="fqtopicsel" aria-label="Topic"></select><span id="fqcount"></span><button type="button" class="btn o sm" id="fqopen">Show all answers</button></div>
+        <div class="fqtry" id="fqtry"></div>
+      </div>
+      <div id="fqlist"></div>
+      <div class="nextsec"><button class="btn o" data-go="slides">Back to 01 Slides</button><button class="btn o" data-go="simulator">Back to 02 Simulator</button><button class="btn o" data-go="workbook">Back to 03 Workbook</button></div>
+    </div>
   </section>
 </main>
-<footer class="foot"><b>DRAFT for Discussion</b><span>PetWise eCommerce and Performance Marketing Analysis · December 2026 · Confidential</span><span class="keys">Keys 1, 2 and 3 switch sections</span></footer>
+<footer class="foot"><b>DRAFT for Discussion</b><span>PetWise eCommerce and Performance Marketing Analysis · December 2026 · Confidential</span><span class="keys">Keys 1 to 4 switch sections · / searches the questions</span></footer>
 <script src="sim-model.js"></script>
 <script src="data/sim-base.js"></script>
 <script src="app.js"></script>
 <script src="data/workbook.js"></script>
 <script>window.PWApp && PWApp.workbookReady && PWApp.workbookReady();</script>
+<script src="data/faq.js"></script>
+<script src="questions.js"></script>
 </body>
 </html>

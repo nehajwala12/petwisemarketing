@@ -18,6 +18,7 @@
     tabs.forEach(function (b) { var on = b.dataset.t === t; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); var e = b.querySelector('em'); if (e) e.innerHTML = on ? 'You are here' : 'Open &rarr;'; });
     [].forEach.call(document.querySelectorAll('.panel'), function (p) { p.classList.toggle('on', p.id === t); });
     if (want() !== t) history.replaceState(null, '', '#view=' + t);
+    if (t === 'faq') return;   // the questions keep their place when the reader comes back from a slide
     window.scrollTo(0, 0); [].forEach.call(document.querySelectorAll('#' + t + ', #' + t + ' .res'), function (p) { p.scrollTop = 0; });
     if (t === 'slides') { var f = $('#slides iframe'); try { f.contentWindow.focus(); } catch (e) {} }
   }
@@ -26,7 +27,7 @@
   document.addEventListener('click', function (e) { var b = e.target.closest('[data-go]'); if (b) show(b.dataset.go); });
   document.addEventListener('keydown', function (e) {
     if (/INPUT|SELECT|TEXTAREA/.test(e.target.tagName) || e.metaKey || e.ctrlKey || e.altKey) return;
-    if (e.key === '1' || e.key === '2' || e.key === '3') { show(['slides', 'simulator', 'workbook'][+e.key - 1]); return; }
+    if (e.key === '1' || e.key === '2' || e.key === '3' || e.key === '4') { show(['slides', 'simulator', 'workbook', 'faq'][+e.key - 1]); return; }
     if (!$('#slides').classList.contains('on')) return;
     try { var w = $('#slides iframe').contentWindow; if (w && w.deckKey && w.deckKey(e.key)) e.preventDefault(); } catch (x) {}
   });
@@ -204,7 +205,8 @@
     $('#dlnote').textContent = WB.file + ' · ' + WB.sheets.length + ' sheets · ' + WB.size;
     sheet(0);
   }
-  window.PWApp = { workbookReady: workbookReady, show: show };
+  function goPage(p) { show('slides'); var k = 0, f = function () { try { $('#slides iframe').contentWindow.deckGo(p); } catch (e) {} if (++k < 3) setTimeout(f, 180); }; setTimeout(f, 40); }
+  window.PWApp = { workbookReady: workbookReady, show: show, goPage: goPage };
 
   S = M.preset(B, 'plan'); build(); notes(); refresh(); show(want() || 'slides');
 })();
