@@ -2,7 +2,7 @@
 
 Marked DRAFT for Discussion. A site in three sections, ready to deploy on Vercel.
 
-1. **Slides**: the analysis in 57 pages. It scrolls sideways; the arrow keys and the Back and Next buttons also work, the menu jumps to a part, and Full screen fills the display.
+1. **Slides**: the analysis in 71 pages. It scrolls sideways; the arrow keys and the Back and Next buttons also work, the menu jumps to a part, and Full screen fills the display.
 2. **Simulator**: sales and profit after marketing for a year, with sliders for fill rate (confirmation × ship), every kind of ad at Amazon, Chewy and Walmart, shopper price, deals, dropped items and the best sellers, for all brands or one. A switch cuts the Walmart campaigns the plan holds, and a slider adds repeat sales.
 3. **Workbook**: every sheet of the Excel workbook shown in the page, with a button to download the file.
 
@@ -21,7 +21,7 @@ To change it, edit the `PASSWORD` line in `middleware.js` and deploy again. The 
 Open Terminal and run:
 
 ```bash
-cd "/Users/vidyajwala/Desktop/PETWISE/petwise-ecommerce-analysis-v1.2" && npx vercel --prod
+cd "/Users/vidyajwala/Desktop/PETWISE/petwise-ecommerce-analysis-v2.2" && npx vercel --prod
 ```
 
 When Vercel asks, create a new project, or link to the existing project this should replace. Then open the Production link in a private window: the password page should appear, and after the password, the Slides section.
