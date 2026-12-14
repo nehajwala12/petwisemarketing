@@ -33,7 +33,7 @@
     return s;
   }
   function adLever(B, r, b, k, pct, rep, ltv) {
-    var up = 1 + (ltv || 0) / 100;   /* later, un-advertised orders that follow each $1 an ad really brings in */
+    var up = 1 + (ltv || 0) / 100;   /* later, un-advertised orders that follow each $1 an ad brings in */
     var c = ((B.ads[r] || {})[b] || {})[k] || {}, tot = cellSpend(B, r, b, k);
     if (!tot || !pct) return { cost: 0, lo: 0, hi: 0 };
     if (pct < 0) {
