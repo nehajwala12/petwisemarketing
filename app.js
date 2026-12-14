@@ -182,6 +182,7 @@
       ['Best sellers.', 'The eight FurHaven best sellers sold ' + fm(B.hero.value) + ' a year less than in 2025, as they lost their free placement in search.'],
       ['Profit after marketing.', 'What PetWise keeps of each shopper dollar before ads (12% to 25%, or the company workbook’s 20% at Amazon, 19% at Chewy and 14% at Walmart), less ads, less the price cuts and deals it funds.'],
       ['Margin after marketing.', 'Profit after marketing as a share of shopper sales. The tile shows it at the company workbook’s margins, today and with the settings chosen, at the middle of the range.'],
+      ['Rivals and the market.', 'The model reads PetWise’s own sales and does not model rivals. With two lower-priced rivals on a third of Amazon’s dog-bed results, the lower half of each range is the one to plan on.'],
       ['Ranges.', 'Every result is a range: the low and high ends of the evidence, the price response and the margin. The lines do not add, because a low margin makes cuts worth more and growth worth less.'],
       ['As reported.', 'This setting credits ads with every sale the ad platforms report. It is there for comparison. Five tests suggest ads add about $1 to $2 of sales per $1, against $3.19 reported for Amazon search.']];
     $('#notes').innerHTML = N.map(function (n) { return '<li><b>' + n[0] + '</b> ' + n[1] + '</li>'; }).join('');
