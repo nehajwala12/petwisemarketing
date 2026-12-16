@@ -153,6 +153,12 @@ html, body { height: 100%; overflow: hidden; }
 #rail div.cur i { background: #A98543; }
 #rail div:hover { background: rgba(22,33,31,0.30); }
 #bar button, #bar select { font: 500 10.5px "IBM Plex Mono", monospace; letter-spacing: 1px; text-transform: uppercase; color: #16211F; background: none; border: 1px solid rgba(22,33,31,0.30); border-radius: 2px; padding: 3px 9px; cursor: pointer; }
+#goto { display: inline-flex; gap: 4px; margin: 0; }
+#goto input { width: 74px; box-sizing: border-box; font: 500 11.5px Manrope, sans-serif; color: #16211F; background: none; border: 1px solid rgba(22,33,31,0.30); border-radius: 2px; padding: 2px 7px; }
+#goto input:focus { outline: 1px solid #A98543; }
+#goto input.bad { border-color: #5C2B2E; color: #5C2B2E; }
+@media (max-width: 560px) { #goto input { width: 46px; } #goto button { display: none; } #bar select#part { max-width: 96px; } #cnt { min-width: 56px; } }
+@media print { #goto { display: none; } }
 #bar button.go { background: #A98543; border-color: #A98543; }
 #bar select { text-transform: none; letter-spacing: 0; font: 500 11.5px Manrope, sans-serif; max-width: 260px; padding: 2px 6px; }
 #bar button:disabled { opacity: 0.3; cursor: default; }
@@ -167,7 +173,7 @@ html, body { height: 100%; overflow: hidden; }
 @media (max-width: 900px) { #ttl { display: none; } #bar { padding: 0 12px; gap: 6px; } #rail { padding: 0 12px 4px; } #bar select { max-width: 150px; } }
 @media (max-width: 560px) { #fs { display: none; } }
 @media print { html, body { height: auto; overflow: visible; } #bar, #rail { display: none; } #strip { position: static; display: block; overflow: visible; } #strip::before, #strip::after { display: none; } .slide { width: 1280px; height: 720px; outline: 0; } .slide > .page { transform: none; } }
-</style><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"></head><body><div id="bar"><button id="prev" aria-label="Previous slide">&larr; Back</button><span id="cnt"></span><button id="next" aria-label="Next slide">Next &rarr;</button><select id="part" aria-label="Jump to a part"></select><span id="ttl"></span><span id="hint">Scroll sideways or use the arrow keys</span><button id="fs" type="button">Full screen</button></div><div id="rail" aria-hidden="true"></div><div id="strip">
+</style><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"></head><body><div id="bar"><button id="prev" aria-label="Previous slide">&larr; Back</button><span id="cnt"></span><button id="next" aria-label="Next slide">Next &rarr;</button><form id="goto" autocomplete="off"><input id="num" type="text" inputmode="numeric" maxlength="3" placeholder="Slide no." title="Type a slide number and press Enter" aria-label="Go to slide number"><button type="submit">Go</button></form><select id="part" aria-label="Jump to a part"></select><span id="ttl"></span><span id="hint">Scroll sideways or use the arrow keys</span><button id="fs" type="button">Full screen</button></div><div id="rail" aria-hidden="true"></div><div id="strip">
 <div class="slide"><section class="page">
   <div class="kicker">PetWise &middot; eCommerce and performance marketing analysis<span class="sect"> &nbsp;/&nbsp; Summary</span></div>
   <div class="pnum">01 / 100</div>
@@ -1906,7 +1912,7 @@ html, body { height: 100%; overflow: hidden; }
   function go(i, instant) { var from = cur; cur = Math.max(0, Math.min(n - 1, i)); var el = slides[cur], far = instant || Math.abs(cur - from) > 2;
     clearTimeout(lock); lock = setTimeout(function () { lock = null; }, far ? 150 : 900);   // while a move is in flight, the scroll position does not rename the slide
     strip.style.scrollSnapType = 'none'; strip.scrollTo({ left: el.offsetLeft - (strip.clientWidth - el.offsetWidth) / 2, behavior: far ? 'auto' : 'smooth' }); setTimeout(function () { if (!lock || far) strip.style.scrollSnapType = ''; }, far ? 60 : 950); mark(); }
-  function mark() { var end = cur === n - 1, host = H(); cnt.textContent = ('0' + (cur + 1)).slice(-2) + ' / ' + n; ttl.textContent = T[cur]; prev.disabled = cur === 0; next.disabled = end && !host; next.innerHTML = end && host ? 'Next: 02 Simulator &rarr;' : 'Next &rarr;'; next.classList.toggle('go', end && !!host);
+  function mark() { var end = cur === n - 1, host = H(); cnt.textContent = (cur < 9 ? '0' : '') + (cur + 1) + ' / ' + n; ttl.textContent = T[cur]; prev.disabled = cur === 0; next.disabled = end && !host; next.innerHTML = end && host ? 'Next: 02 Simulator &rarr;' : 'Next &rarr;'; next.classList.toggle('go', end && !!host);
     var p = 0; PARTS.forEach(function (x, j) { if (x[1] <= cur) p = j; }); sel.selectedIndex = p;
     [].forEach.call(rail.children, function (d, j) { var a = PARTS[j][1], b = j + 1 < PARTS.length ? PARTS[j + 1][1] : n; d.classList.toggle('cur', j === p); d.firstChild.style.width = (j < p ? 100 : (j > p ? 0 : (cur - a + 1) / (b - a) * 100)) + '%'; }); try { history.replaceState(null, '', '#' + (cur + 1)); } catch (e) {} }
   var tick = null;
@@ -1916,6 +1922,12 @@ html, body { height: 100%; overflow: hidden; }
   window.deckGo = function (p) { go(p - 1, true); };
   window.deckKey = function (k) { if (k === 'ArrowRight' || k === 'PageDown' || k === ' ') { go(cur + 1); return true; } if (k === 'ArrowLeft' || k === 'PageUp') { go(cur - 1); return true; } if (k === 'Home') { go(0); return true; } if (k === 'End') { go(n - 1); return true; } return false; };
   document.addEventListener('keydown', function (e) { if (e.target.tagName === 'SELECT' || e.metaKey || e.ctrlKey || e.altKey) return; var host = H(); if (host && (e.key === '1' || e.key === '2' || e.key === '3' || e.key === '4')) { host.show(['slides', 'simulator', 'workbook', 'faq'][+e.key - 1]); return; } if (window.deckKey(e.key)) e.preventDefault(); });
+  (function () { var f = document.getElementById('goto'), q = document.getElementById('num');
+    q.addEventListener('keydown', function (e) { e.stopPropagation(); if (e.key === 'Escape') { q.value = ''; q.blur(); } });   // digits typed here do not switch sections
+    q.addEventListener('input', function () { q.classList.remove('bad'); }); q.addEventListener('focus', function () { q.select(); });
+    f.addEventListener('submit', function (e) { e.preventDefault(); var v = q.value.trim(), k = /^\d+$/.test(v) ? +v : 0; if (k < 1 || k > n) { q.value = ''; q.placeholder = '1 to ' + n; q.classList.add('bad'); return; } q.value = ''; q.placeholder = 'Slide no.'; q.blur(); go(k - 1, true); });
+    document.addEventListener('keydown', function (e) { if ((e.key === 'g' || e.key === 'G') && !e.metaKey && !e.ctrlKey && !e.altKey && !/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) { e.preventDefault(); q.focus(); } });
+  })();
   prev.addEventListener('click', function () { go(cur - 1); }); next.addEventListener('click', function () { var host = H(); if (cur === n - 1 && host) host.show('simulator'); else go(cur + 1); });
   window.addEventListener('load', function () { setTimeout(mark, 300); });
   PARTS.forEach(function (p, j) { var d = document.createElement('div'), b = j + 1 < PARTS.length ? PARTS[j + 1][1] : n; d.style.flex = (b - p[1]) + ' 1 0'; d.title = p[0] + ', from page ' + (p[1] + 1); d.appendChild(document.createElement('i')); d.addEventListener('click', function () { go(p[1]); }); rail.appendChild(d); });
